@@ -59,13 +59,21 @@ class StatisticController extends Controller
     /**
      * Visitors on the site right now (GA4 realtime report), with their country and city.
      */
-    function live()
+    function live(Request $request)
     {
-        $report = $this->ga4Report([
+        $body = [
             'dimensions' => [['name' => 'country'], ['name' => 'city']],
             'metrics' => [['name' => 'activeUsers']],
             'limit' => 100,
-        ], 'runRealtimeReport');
+        ];
+
+        // GA4 realtime covers the last 30 minutes by default; ?minutes=5 narrows it
+        $minutes = (int) $request->query('minutes', 30);
+        if ($minutes > 0 && $minutes < 30) {
+            $body['minuteRanges'] = [['startMinutesAgo' => $minutes - 1, 'endMinutesAgo' => 0]];
+        }
+
+        $report = $this->ga4Report($body, 'runRealtimeReport');
 
         $total = 0;
         $locations = [];

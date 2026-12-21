@@ -19,7 +19,7 @@ class OfferController extends Controller
      */
     public function index()
     {
-        $offers = Offer::all();
+        $offers = Offer::orderBy('id', 'desc')->get();
         return view('auth.main', [
             'offers' => $offers
         ]);
@@ -77,7 +77,7 @@ class OfferController extends Controller
         ]);
 
         return view('auth.main', [
-            'offers' => Offer::all(),
+            'offers' => Offer::orderBy('id', 'desc')->get(),
             'info' => trans('offers.created')
         ]);
     }
@@ -108,7 +108,7 @@ class OfferController extends Controller
         $message = trans('offers.imageChanged');
 
         return view('auth.main', [
-            'offers' => Offer::all(),
+            'offers' => Offer::orderBy('id', 'desc')->get(),
             'info' => $message
         ]);
     }
@@ -167,7 +167,7 @@ class OfferController extends Controller
             $subtitleEN, (int) $request->has('is_menu'), empty($request->price) ? null : $request->price);
 
         return view('auth.main', [
-            'offers' => Offer::all(),
+            'offers' => Offer::orderBy('id', 'desc')->get(),
             'info' => trans('offers.offerIsUpdated')
         ]);
     }
@@ -184,7 +184,7 @@ class OfferController extends Controller
         $offer->delete();
 
         return view('auth.main', [
-            'offers' => Offer::all(),
+            'offers' => Offer::orderBy('id', 'desc')->get(),
             'info' => trans('offers.deleted')
         ]);
     }

@@ -10,14 +10,17 @@ class WelcomePageController extends Controller
 {
     public function index()
     {
-        $offers = Offer::where('active', 1)->get();
+        $offers = Offer::where('active', 1)->orderBy('id', 'desc')->get();
         $images = Gallery::all();
 
         $itaView = 'welcome';
         $engView = 'welcome-en';
 
-        $view = URL::current() === env('APP_URL').'/en' ? $engView : $itaView;
-        $route = URL::current() === env('APP_URL') || URL::current() === env('APP_URL_S') ? 'english' : 'italian';
+        // The language comes from the path (/en), not from comparing the full URL with APP_URL,
+        // which breaks as soon as the host differs (www / no www, http / https).
+        $isEnglish = request()->is('en');
+        $view = $isEnglish ? $engView : $itaView;
+        $route = $isEnglish ? 'italian' : 'english';
 
         return view($view, [
             'offers' => $offers,
@@ -29,7 +32,7 @@ class WelcomePageController extends Controller
 
     public function test()
     {
-        $offers = Offer::where('active', 1)->get();
+        $offers = Offer::where('active', 1)->orderBy('id', 'desc')->get();
         $images = Gallery::all();
 
         return view('test', [

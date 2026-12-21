@@ -86,7 +86,7 @@ class LoginController extends Controller
                 $helper->lastSeen($email, $dateTime);
                 $helper->createLoginCookie($email);
 
-                $offers = Offer::all();
+                $offers = Offer::orderBy('id', 'desc')->get();
                 return view('auth.main', [
                     'offers' => $offers
                 ]);

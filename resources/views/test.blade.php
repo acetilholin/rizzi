@@ -1,8 +1,5 @@
 @extends('main.master')
 @section('content')
-    <div class="loader">
-        <div class="inner"></div>
-    </div>
     <div id="home">
         <nav class="navbar navbar-expand-lg fixed-top">
             <a href="#" class="navbar-brand text-light">

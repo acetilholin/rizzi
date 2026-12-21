@@ -38,7 +38,7 @@ class MessageController extends Controller
 
             $user->notify(new Message($emailSender, $fullname, $message, $geoData['country'], $geoData['city']));
 
-            $response = url()->current() === env('APP_URL').'/en' ? trans('messages.sent') : trans('messages.sentIT');
+            $response = $this->isEnglish($request) ? trans('messages.sent') : trans('messages.sentIT');
 
             return [
                 'resp' => $response,
@@ -58,7 +58,7 @@ class MessageController extends Controller
         $arrival = $request->arrival;
         $departure = $request->departure;
 
-        if (url()->current() === env('APP_URL').'/en') {
+        if ($this->isEnglish($request)) {
             $response = trans('messages.sent');
             $salutation = trans('messages.'.$salutation.'-en');
         } else {
@@ -78,5 +78,15 @@ class MessageController extends Controller
             'resp' => $response,
             'loading' => false
         ];
+    }
+
+    /**
+     * The forms are posted by axios from the page the visitor is on: /en means English.
+     */
+    private function isEnglish(Request $request)
+    {
+        $path = parse_url((string) $request->headers->get('referer'), PHP_URL_PATH);
+
+        return rtrim((string) $path, '/') === '/en';
     }
 }
