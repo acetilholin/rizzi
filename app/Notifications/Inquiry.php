@@ -52,6 +52,8 @@ class Inquiry extends Notification
     {
         return (new MailMessage)
             ->from(env('MAIL_FROM_ADDRESS'))
+            ->replyTo($this->emailSender, $this->fullname)
+            ->cc(env('MAIL_CC_INQUIRY', 'kosmina.gregor@gmail.com'))
             ->subject(trans('inquiry.newInquiry'))
             ->line(trans('inquiry.newInquiryTitle') .':')
             ->line(new HtmlString('<b>'.trans('inquiry.person').'</b>: '.$this->salutation.' '.$this->fullname))

@@ -81909,7 +81909,10 @@ var render = function() {
         "VueLoadingButton",
         {
           staticClass: "btn btn-custom remove-ml hvr-underline-from-center",
-          attrs: { loading: _vm.isLoading, disabled: !this.cPrivacy },
+          attrs: {
+            loading: _vm.isLoading,
+            disabled: !_vm.cPrivacy || _vm.$v.$invalid
+          },
           nativeOn: {
             click: function($event) {
               return _vm.sendEmail($event)

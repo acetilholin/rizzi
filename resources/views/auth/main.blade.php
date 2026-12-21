@@ -24,11 +24,14 @@
                 @include('messages.display')
                 @yield('content')
             </div>
-            <table class="table table-font text-center table-hover mb-5">
+            <div class="col-12">
+            <div class="admin-card mb-5">
+            <table class="table table-font text-center table-hover admin-table mb-0">
                 <thead>
                 <tr>
                     <th scope="col">#</th>
                     <th scope="col">{{ trans('offers.title') }}</th>
+                    <th scope="col">{{ trans('offers.menu') }}</th>
                     <th scope="col">{{ trans('offers.dates') }}</th>
                     <th scope="col">{{ trans('offers.active') }}</th>
                     <th scope="col">
@@ -45,17 +48,22 @@
                 <tbody>
                 @php ( $number = 1 )
                     @foreach($offers as $offer)
-                        <tr>
+                        <tr class="{{ (boolean)$offer['active'] ? '' : 'row-inactive' }}">
                             <th scope="row">{{ $number++ }}</th>
-                            <td>{{ $offer['title'] }}</td>
+                            <td class="offer-title">{{ $offer['title'] }}</td>
+                            <td>{!! (boolean)$offer['is_menu'] ? "<span class='badge-menu' title='".trans('offers.menu')."'><i class='fas fa-utensils'></i></span>" : "<span class='dash'>&mdash;</span>" !!}</td>
                             <td>
-                                {{ \Carbon\Carbon::parse($offer['date_from'])->format('d.m.Y') }}
-                                <span class="text-custom">/</span>
-                                {{ \Carbon\Carbon::parse($offer['date_to'])->format('d.m.Y') }}
+                                @if($offer['date_from'] && $offer['date_to'])
+                                    {{ \Carbon\Carbon::parse($offer['date_from'])->format('d.m.Y') }}
+                                    @if($offer['date_from'] != $offer['date_to'])
+                                        <span class="text-custom">/</span>
+                                        {{ \Carbon\Carbon::parse($offer['date_to'])->format('d.m.Y') }}
+                                    @endif
+                                @endif
                             </td>
-                            <td>{!! (boolean)$offer['active'] ? "<i class='fas fa-check'></i>" : "" !!}</td>
-                            <td>{{ $offer['price_mp'] }}€</td>
-                            <td>{{ $offer['price_pc'] }}€</td>
+                            <td>{!! (boolean)$offer['active'] ? "<i class='fas fa-check-circle icon-on'></i>" : "<i class='far fa-circle icon-off'></i>" !!}</td>
+                            <td>{!! $offer['price_mp'] > 0 ? e($offer['price_mp']).'€' : '<span class="dash">&mdash;</span>' !!}</td>
+                            <td>{!! $offer['price_pc'] > 0 ? e($offer['price_pc']).'€' : '<span class="dash">&mdash;</span>' !!}</td>
                             <td>
                                 <div class="btn-group dropright">
                                     <button type="button" class="btn btn-outline-dark dropdown-toggle dropdown-toggle-split" id="dropdownMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
@@ -67,7 +75,7 @@
                                             {{ trans('offers.edit') }}
                                         </a>
                                         <div class="dropdown-divider"></div>
-                                        <a class="edit dropdown-item m-item" href="{{ route('removeOffer', $offer['id']) }}">
+                                        <a class="dropdown-item m-item" href="{{ route('removeOffer', $offer['id']) }}">
                                             <i class="far fa-trash-alt remove"></i>
                                             {{ trans('offers.remove') }}
                                         </a>
@@ -78,6 +86,8 @@
                     @endforeach
                 </tbody>
             </table>
+            </div>
+            </div>
 
             {{-- add offer modal --}}
             <x-add-offer></x-add-offer>

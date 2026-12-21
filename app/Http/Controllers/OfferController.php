@@ -53,8 +53,13 @@ class OfferController extends Controller
         $titleEN = empty($request->titleEN) ? null : $request->titleEN;
         $subtitleEN = empty($request->subtitleEN) ? null : $request->subtitleEN;
 
-        $date_from = Carbon::parse($date_from)->format('Y-m-d');
-        $date_to = Carbon::parse($date_to)->format('Y-m-d');
+        // Menu: a single day is saved as both start and end date
+        if (!empty($request->day)) {
+            $date_from = $date_to = $request->day;
+        }
+
+        $date_from = empty($date_from) ? null : Carbon::parse($date_from)->format('Y-m-d');
+        $date_to = empty($date_to) ? null : Carbon::parse($date_to)->format('Y-m-d');
 
 
         Offer::create([
@@ -62,9 +67,11 @@ class OfferController extends Controller
             'date_from' => $date_from,
             'date_to' => $date_to,
             'active' => $active,
+            'is_menu' => (int) $request->has('is_menu'),
             'subtitle' => $subtitle,
             'price_mp' => $priceMP,
             'price_pc' => $pricePC,
+            'price' => empty($request->price) ? null : $request->price,
             'title_en' => $titleEN,
             'subtitle_en' => $subtitleEN
         ]);
@@ -151,8 +158,13 @@ class OfferController extends Controller
         $subtitleEN = empty($request->subtitleEN) ? null : $request->subtitleEN;
 
 
+        // Menu: a single day is saved as both start and end date
+        if (!empty($request->day)) {
+            $date_from = $date_to = $request->day;
+        }
+
         OfferHelper::update($id, $date_from, $date_to, $active, $title, $subtitle, $priceMP, $pricePC, $titleEN,
-            $subtitleEN);
+            $subtitleEN, (int) $request->has('is_menu'), empty($request->price) ? null : $request->price);
 
         return view('auth.main', [
             'offers' => Offer::all(),

@@ -19,13 +19,17 @@ class OfferHelper
         $priceMP,
         $pricePC,
         $titleEN,
-        $subtitleEN
+        $subtitleEN,
+        $isMenu = 0,
+        $price = null
     ) {
         Offer::where('id', $id)
             ->update([
-                'date_from' => Carbon::parse($date_from)->format('Y-m-d'),
-                'date_to' => Carbon::parse($date_to)->format('Y-m-d'),
+                'date_from' => empty($date_from) ? null : Carbon::parse($date_from)->format('Y-m-d'),
+                'date_to' => empty($date_to) ? null : Carbon::parse($date_to)->format('Y-m-d'),
                 'active' => $active,
+                'is_menu' => $isMenu,
+                'price' => $price,
                 'title' => $title,
                 'subtitle' => $subtitle,
                 'price_mp' => $priceMP,

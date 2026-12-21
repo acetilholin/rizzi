@@ -70,6 +70,28 @@ $(document).ready(function () {
 });
 
 $(document).ready(function () {
+    var $carousel = $("#offers-carousel");
+    var count = $carousel.children().length;
+
+    $carousel.owlCarousel({
+        items: 3,
+        loop: count > 3,
+        autoplay: count > 3,
+        autoplayHoverPause: true,
+        smartSpeed: 1700,
+        mouseDrag: count > 3,
+        touchDrag: count > 3,
+        dots: count > 3,
+        responsive: {
+            0:   { items: 1, loop: count > 1, autoplay: count > 1, mouseDrag: count > 1, touchDrag: count > 1, dots: count > 1 },
+            576: { items: 2, loop: count > 2, autoplay: count > 2, mouseDrag: count > 2, touchDrag: count > 2, dots: count > 2 },
+            768: { items: 3, loop: count > 3, autoplay: count > 3, mouseDrag: count > 3, touchDrag: count > 3, dots: count > 3 }
+        }
+    });
+});
+
+
+/*$(document).ready(function () {
     $("#offers-carousel").owlCarousel({
             items: 3,
             autoplay: true,
@@ -89,7 +111,7 @@ $(document).ready(function () {
             }
         }
     );
-});
+});*/
 
 $(document).ready(function () {
     $(window).scroll(function () {
@@ -157,4 +179,30 @@ $(document).ready(function () {
         })
         return false
     })
+});
+
+// Offer cards: long text is clamped, "più" opens the whole card in a modal
+function toggleOfferMore() {
+    $('#offers-carousel .card.is-menu').each(function () {
+        var text = $(this).find('.card-text').get(0);
+        var clamped = !!text && text.scrollHeight > text.clientHeight + 1;
+        $(this).find('.card-text').toggleClass('is-clamped', clamped);
+        $(this).find('.btn-more').toggleClass('d-none', !clamped);
+    });
+}
+
+$(window).on('load resize', toggleOfferMore);
+$(document).ready(function () {
+    setTimeout(toggleOfferMore, 0);
+});
+
+$(document).on('click', '.btn-more', function () {
+    var $card = $(this).closest('.card');
+    $('#offer-title').text($.trim($card.find('.card-header').text()));
+    var $body = $('#offer .offer-modal-body').html($card.find('.card-details').html());
+    // drop empty paragraphs left over from the editor
+    $body.find('p, div').filter(function () {
+        return !$.trim($(this).text()) && !$(this).find('ul, ol, img').length && !$(this).hasClass('border-bottom');
+    }).remove();
+    $('#offer').modal('show');
 });

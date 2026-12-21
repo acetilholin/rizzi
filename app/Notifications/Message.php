@@ -50,6 +50,8 @@ class Message extends Notification
         $timestamp = date('H:i d-m-Y');
         return (new MailMessage)
             ->from(env('MAIL_FROM_ADDRESS'))
+            ->replyTo($this->emailSender, $this->fullname)
+            ->cc(env('MAIL_CC_INQUIRY', 'kosmina.gregor@gmail.com'))
             ->subject(trans('messages.newMessage'))
             ->line(trans('messages.newMessageTitle'))
             ->line(new HtmlString('<b>'.trans('messages.email').'</b>: '.$this->emailSender))

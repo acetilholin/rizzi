@@ -96,13 +96,50 @@ class UserHelper
 
     public function geoData()
     {
-        $ip = $_SERVER['REMOTE_ADDR'];
-        $data = json_decode(file_get_contents("http://www.geoplugin.net/json.gp?ip=".$ip));
-        return $geoData = [
-            'code' => $data->geoplugin_countryCode,
-            'country' => $data->geoplugin_countryName,
-            'city' => $data->geoplugin_city
-        ];
+        $ip = $_SERVER['REMOTE_ADDR'] ?? '';
+        $empty = ['code' => null, 'country' => null, 'city' => null];
+
+        // Local / private addresses can't be geolocated (providers answer 403)
+        if (!filter_var($ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE)) {
+            return $empty;
+        }
+
+        $cached = Cache::get('geo-data-'.$ip);
+        if ($cached) {
+            return $cached;
+        }
+
+        $result = (function () use ($ip, $empty) {
+            $context = stream_context_create(['http' => ['timeout' => 3, 'ignore_errors' => true]]);
+
+            $raw = @file_get_contents("http://www.geoplugin.net/json.gp?ip=".$ip, false, $context);
+            $data = $raw ? json_decode($raw) : null;
+            if ($data && !empty($data->geoplugin_countryCode)) {
+                return [
+                    'code' => $data->geoplugin_countryCode,
+                    'country' => $data->geoplugin_countryName,
+                    'city' => $data->geoplugin_city
+                ];
+            }
+
+            // Fallback provider
+            $raw = @file_get_contents("https://ipwho.is/".$ip, false, $context);
+            $data = $raw ? json_decode($raw) : null;
+            if ($data && !empty($data->success) && !empty($data->country_code)) {
+                return [
+                    'code' => $data->country_code,
+                    'country' => $data->country,
+                    'city' => $data->city
+                ];
+            }
+
+            return $empty;
+        })();
+
+        if ($result['code']) {
+            Cache::put('geo-data-'.$ip, $result, 86400);
+        }
+        return $result;
     }
 
     static function messages()

@@ -64,7 +64,7 @@
         <VueLoadingButton class="btn btn-custom remove-ml hvr-underline-from-center"
                           @click.native="sendEmail"
                           :loading="isLoading"
-                          :disabled="!this.cPrivacy"
+                          :disabled="!cPrivacy || $v.$invalid"
         ><i class="far fa-envelope"></i> {{ buttonText }}
         </VueLoadingButton>
     </div>

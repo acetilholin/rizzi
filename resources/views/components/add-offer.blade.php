@@ -6,6 +6,11 @@
             </div>
             <div class="modal-body">
                 <form method="POST" action="{{ url('/offers') }}" id="addNew">
+                    <div class="custom-control custom-checkbox mb-3">
+                        <input type="checkbox" class="custom-control-input" id="is-menu" name="is_menu" value="1">
+                        <label class="custom-control-label" for="is-menu">{{ trans('offers.menu') }}</label>
+                        <small class="form-text text-muted">{{ trans('offers.menuHelp') }}</small>
+                    </div>
                     <div class="nav nav-tabs" id="nav-tab" role="tablist">
                         <a class="nav-item nav-link active" id="nav-ita-tab" data-toggle="tab" href="#nav-ita" role="tab" aria-controls="nav-ita" aria-selected="true">
                             {!! Html::image('countries/it.svg','drzava', array('width' => '30px', 'height' => '30px')) !!}
@@ -21,13 +26,17 @@
                                     <label for="title">{{ trans('offers.title') }}</label>
                                     <input type="text" class="form-control" placeholder="Inserisci il titolo" id="title" name="title" required>
                                 </div>
-                                <div class="form-group col-3 col-padding">
-                                    <label for="datepicker1">{{ trans('offers.from') }}</label>
-                                    <input type="text" class="form-control" id="datepicker1" placeholder="Inserisci la data" name="date_from" required>
+                                <div class="form-group col-6 col-padding menu-show" style="display: none">
+                                    <label for="datepicker3">{{ trans('offers.day') }}</label>
+                                    <input type="text" class="form-control" id="datepicker3" placeholder="Inserisci la data" name="day">
                                 </div>
-                                <div class="form-group col-3 col-padding">
+                                <div class="form-group col-3 col-padding menu-hide">
+                                    <label for="datepicker1">{{ trans('offers.from') }}</label>
+                                    <input type="text" class="form-control" id="datepicker1" placeholder="Inserisci la data" name="date_from">
+                                </div>
+                                <div class="form-group col-3 col-padding menu-hide">
                                     <label for="datepicker2">{{ trans('offers.to') }}</label>
-                                    <input type="text" class="form-control" id="datepicker2" placeholder="Inserisci la data" name="date_to" required>
+                                    <input type="text" class="form-control" id="datepicker2" placeholder="Inserisci la data" name="date_to">
                                 </div>
                             </div>
                             <div class="row">
@@ -44,7 +53,12 @@
                                         <option value="0">Inattiva</option>
                                     </select>
                                 </div>
-                                <div class="form-group col-4 col-padding">
+                                <div class="form-group col-4 col-padding menu-show" style="display: none">
+                                    <label for="p-menu">{{ trans('offers.price') }}</label>
+                                    <input type="text" class="form-control" placeholder="Inserisci il prezzo" id="p-menu" aria-describedby="priceMenuHelp" name="price">
+                                    <small id="priceMenuHelp" class="form-text text-muted">{{ trans('offers.zero') }}</small>
+                                </div>
+                                <div class="form-group col-4 col-padding menu-hide">
                                     <label for="p-mp">{{ trans('offers.price') }}
                                         <span class="text-custom">{{ trans('offers.mpLong') }}</span>
                                         <i class="fas fa-info-circle" id="p1-info" style="color: lightgray" data-toggle="p1-info" title="e.g. 44 senza segno per €" data-placement="top"></i>
@@ -52,7 +66,7 @@
                                     <input type="text" class="form-control" placeholder="Inserisci il prezzo" id="p-mp" aria-describedby="priceMPHelp" name="price_mp" required>
                                     <small id="priceMPHelp" class="form-text text-muted">{{ trans('offers.zero') }}</small>
                                 </div>
-                                <div class="form-group col-4 col-padding">
+                                <div class="form-group col-4 col-padding menu-hide">
                                     <label for="p-pc">{{ trans('offers.price') }}
                                         <span class="text-custom">{{ trans('offers.pcLong') }}</span>
                                     </label>

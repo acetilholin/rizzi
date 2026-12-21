@@ -3,8 +3,6 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Spatie\Analytics\Period;
-use DateTime;
 
 class StatisticController extends Controller
 {
@@ -15,67 +13,96 @@ class StatisticController extends Controller
         return view('auth.statistics');
     }
 
-    function liveUsers()
-    {
-        $liveUsers = 0;
-        $viewId = env('ANALYTICS_VIEW_ID');
-        $metrics = 'rt:activeUsers';
-        $dimensions = ['dimensions' => 'rt:country,rt:deviceCategory'];
-        $userData = \Analytics::getAnalyticsService()->data_realtime->get('ga:'.$viewId, $metrics, $dimensions)->rows;
-
-        if (!empty($userData)) {
-            foreach ($userData as $key => $data) {
-                $details[] = $data;
-                $liveUsers += $data[2];
-            }
-
-            $data = [
-                'liveUsers' => $liveUsers,
-                'details' => $details
-            ];
-        } else {
-            $data = [
-                'liveUsers' => 0,
-                'details' => []
-            ];
-        }
-        return $data;
-    }
-
+    /**
+     * Visitors per day from the GA4 Data API (the old Universal Analytics API is shut down).
+     */
     function interval(Request $request)
     {
-        $dateFrom = $request->datefrom;
-        $dateTo = $request->dateto;
+        $from = date('Y-m-d', strtotime($request->datefrom));
+        $to = date('Y-m-d', strtotime($request->dateto));
 
-        $substractDateTo = $request->dateto;
-        $totalVisitors = 0;
-        $days = round((strtotime($dateTo) - strtotime($dateFrom)) / (60 * 60 * 24));
+        $report = $this->ga4Report([
+            'dateRanges' => [['startDate' => $from, 'endDate' => $to]],
+            'dimensions' => [['name' => 'date']],
+            'metrics' => [['name' => 'activeUsers']],
+            'orderBys' => [['dimension' => ['dimensionName' => 'date']]],
+            'limit' => 1000,
+        ]);
 
-        $dateFrom = date("d.m.Y", strtotime($dateFrom));
-        $dateTo = date("d.m.Y", strtotime($dateTo));
-
-        $dateFrom = DateTime::createFromFormat('d.m.Y', $dateFrom);
-        $dateTo = DateTime::createFromFormat('d.m.Y', $dateTo);
-
-
-        $substractDays = $days;
-        $data = \Analytics::fetchTotalVisitorsAndPageViews(Period::create($dateFrom, $dateTo));
-
-        foreach ($data as $dt) {
-            $visitors[] = $dt['visitors'];
-            $totalVisitors += $dt['visitors'];
-            $dates[] = date('d.m', (strtotime("-$substractDays day", strtotime($substractDateTo))));
-            $substractDays--;
+        // GA4 returns only days with data: fill the gaps with 0
+        $perDay = [];
+        foreach ($report['rows'] ?? [] as $row) {
+            $perDay[$row['dimensionValues'][0]['value']] = (int) $row['metricValues'][0]['value'];
         }
 
-        $average = round(($totalVisitors / ($days + 1)), 1);
+        $visitors = [];
+        $dates = [];
+        $totalVisitors = 0;
+        for ($day = strtotime($from); $day <= strtotime($to); $day = strtotime('+1 day', $day)) {
+            $count = $perDay[date('Ymd', $day)] ?? 0;
+            $visitors[] = $count;
+            $dates[] = date('d.m', $day);
+            $totalVisitors += $count;
+        }
 
-        return $data = [
+        $days = max(count($visitors), 1);
+
+        return [
             'visitors' => $visitors,
-            'avg' => $average,
+            'avg' => round($totalVisitors / $days, 1),
             'totalVisitors' => $totalVisitors,
             'dates' => $dates,
-            'days' => $days + 1
+            'days' => $days
         ];
+    }
+
+    /**
+     * Visitors on the site right now (GA4 realtime report), with their country and city.
+     */
+    function live()
+    {
+        $report = $this->ga4Report([
+            'dimensions' => [['name' => 'country'], ['name' => 'city']],
+            'metrics' => [['name' => 'activeUsers']],
+            'limit' => 100,
+        ], 'runRealtimeReport');
+
+        $total = 0;
+        $locations = [];
+        foreach ($report['rows'] ?? [] as $row) {
+            $users = (int) $row['metricValues'][0]['value'];
+            $city = $row['dimensionValues'][1]['value'];
+            $locations[] = [
+                'country' => $row['dimensionValues'][0]['value'],
+                'city' => $city === '(not set)' ? '' : $city,
+                'users' => $users,
+            ];
+            $total += $users;
+        }
+
+        usort($locations, function ($a, $b) {
+            return $b['users'] <=> $a['users'];
+        });
+
+        return ['total' => $total, 'locations' => $locations];
+    }
+
+    private function ga4Report(array $body, $method = 'runReport')
+    {
+        $propertyId = config('analytics.property_id');
+        if (empty($propertyId)) {
+            abort(500, 'ANALYTICS_PROPERTY_ID is not set in .env');
+        }
+
+        $client = new \Google_Client();
+        $client->setAuthConfig(config('analytics.service_account_credentials_json'));
+        $client->addScope('https://www.googleapis.com/auth/analytics.readonly');
+
+        $response = $client->authorize()->post(
+            "https://analyticsdata.googleapis.com/v1beta/properties/{$propertyId}:{$method}",
+            ['json' => $body]
+        );
+
+        return json_decode((string) $response->getBody(), true);
     }
 }

@@ -21,7 +21,7 @@
 
     <!-- Styling files -->
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/hover.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('/css/auth.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('/css/auth.css') }}?v={{ \App\Helpers\AssetHelper::version('css/auth.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/hover.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/gijgo@1.9.6/css/gijgo.min.css" rel="stylesheet">
 
@@ -34,7 +34,7 @@
 </html>
 
 <!-- Vue src file -->
-<script src="{!! asset('js/app.js') !!}"></script>
+<script src="{!! asset('js/app.js') !!}?v={{ \App\Helpers\AssetHelper::version('js/app.js') }}"></script>
 
 <!-- JS -->
 <script src="{!! asset('js/jquery-3.5.1.js') !!}"></script>
@@ -46,10 +46,10 @@
 <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.18/dist/summernote-bs4.min.js"></script>
 
 <script src="{!! asset('js/summernote-it-IT.js') !!}"></script>
-<script src="{!! asset('js/custom.js') !!}"></script>
+<script src="{!! asset('js/custom.js') !!}?v={{ \App\Helpers\AssetHelper::version('js/custom.js') }}"></script>
 <script src="{!! asset('js/lightbox.js') !!}"></script>
 <script src="{!! asset('js/owl.carousel.min.js') !!}"></script>
-<script src="{!! asset('js/operations.js') !!}"></script>
+<script src="{!! asset('js/operations.js') !!}?v={{ \App\Helpers\AssetHelper::version('js/operations.js') }}"></script>
 <script src="{!! asset('js/moment.js') !!}"></script>
 
 <!-- Isotope -->

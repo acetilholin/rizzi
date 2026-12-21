@@ -7,7 +7,9 @@
                 @include('messages.display')
                 @yield('content')
             </div>
-            <table class="table mt-3 text-center table-hover">
+            <div class="col-12">
+            <div class="admin-card mt-3 mb-5">
+            <table class="table text-center table-hover admin-table mb-0">
                 <thead>
                 <tr>
                     <th scope="col">#</th>
@@ -31,13 +33,13 @@
                  @foreach($users as $user)
                      <tr>
                          <th scope="row">{{ $index }}</th>
-                         <td>{{ $user['name'] }}</td>
-                         <td>{{ $user['email'] }}</td>
+                         <td class="user-name">{{ $user['name'] }}</td>
+                         <td class="user-email">{{ $user['email'] }}</td>
                          <td>
-                             {!! $user['approved'] ? '<i class="fas fa-check"></i>' : '<i class="fas fa-times"></i>' !!}
+                             {!! $user['approved'] ? '<i class="fas fa-check-circle icon-on"></i>' : '<i class="fas fa-times-circle icon-no"></i>' !!}
                          </td>
                          <td>{{ date("d-m-Y H:i", strtotime($user['last_seen'])) }}</td>
-                         <td>{!! Html::image('countries/'. strtolower($user['country']) .'.svg','drzava', array('width' => '40px', 'height' => '40px')) !!}</td>
+                         <td>{!! Html::image('countries/'. strtolower($user['country']) .'.svg','drzava', array('width' => '32px', 'height' => '32px', 'class' => 'flag')) !!}</td>
                          <td>{!! $onlineUsers[$index-1] == 'online' ? "<span class='green-dot'></span>" : ''!!}</td>
                          <td>
                              <div class="btn-group dropright">
@@ -67,6 +69,8 @@
                  @endforeach
                 </tbody>
             </table>
+            </div>
+            </div>
         </div>
     </div>
 @endsection

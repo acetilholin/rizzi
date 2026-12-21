@@ -7,17 +7,19 @@
                 @include('messages.display')
                 @yield('content')
             </div>
-            <table class="table mt-3 text-center table-hover">
+            <div class="col-12">
+            <div class="admin-card mt-3 mb-5">
+            <table class="table text-center table-hover admin-table gallery-table mb-0">
                 <thead>
                 <tr>
                     <th scope="col">#</th>
                     <th scope="col">{{ trans('image.category') }}</th>
                     <th scope="col">{{ trans('image.image') }}</th>
                     <th scope="col">
-                        {!! Html::image('countries/it.svg','drzava', array('width' => '30px', 'height' => '30px')) !!}
+                        {!! Html::image('countries/it.svg','drzava', array('width' => '30px', 'height' => '30px', 'class' => 'flag')) !!}
                     </th>
                     <th>
-                        {!! Html::image('countries/gb.svg','drzava', array('width' => '30px', 'height' => '30px')) !!}
+                        {!! Html::image('countries/gb.svg','drzava', array('width' => '30px', 'height' => '30px', 'class' => 'flag')) !!}
                     </th>
                     <th scope="col">{{ trans('image.edit') }}</th>
                 </tr>
@@ -27,12 +29,12 @@
                 @foreach($images as $image)
                     <tr>
                         <th scope="row">{{ $index }}</th>
-                        <td>{{ trans('image.'.$image->category) }}</td>
-                        <td><img src="../{{ $image->path }}" class="open-image" width="80px" height="45px" id="{{ $image->id }}" style="cursor: zoom-in"></td>
-                        <td>{{ $image->caption_it }}</td>
-                        <td>{{ $image->caption_en }}</td>
+                        <td><span class="badge-category">{{ trans('image.'.$image->category) }}</span></td>
+                        <td><img src="{{ asset($image->path) }}" class="open-image thumb" id="{{ $image->id }}" alt=""></td>
+                        <td class="caption">{{ $image->caption_it }}</td>
+                        <td class="caption">{{ $image->caption_en }}</td>
                         <td class="pointer">
-                            <div class="edit-image btn btn-custom hvr-underline-from-center" id="{{ $image->id }}" style="margin: 0; padding: 5px 10px">
+                            <div class="edit-image btn-edit" id="{{ $image->id }}">
                                 <i class="fas fa-pencil-alt"></i>
                             </div>
                         </td>
@@ -41,6 +43,8 @@
                 @endforeach
                 </tbody>
             </table>
+            </div>
+            </div>
         </div>
     </div>
 

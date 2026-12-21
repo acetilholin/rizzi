@@ -402,7 +402,7 @@ button:focus, a:focus {
     margin:  .2rem;
     transition: transform .4s ease;
     min-height: 330px;
-    max-height: 331px;
+    max-height: 361px;
 }
 .card:hover {
     transform: scale(.95);
@@ -417,6 +417,26 @@ button:focus, a:focus {
 .btn-card {
     width: 40%;
 }
+/* long offer/menu text is clamped on the card, full text opens in the modal */
+.card.is-menu .card-text {
+    max-height: 7.5em;
+    overflow: hidden;
+}
+.card.is-menu .card-text.is-clamped {
+    -webkit-mask-image: linear-gradient(#000 60%, transparent);
+    mask-image: linear-gradient(#000 60%, transparent);
+}
+.card .btn-more {
+    margin-top: .5rem;
+}
+.offer-modal-body .card-text {
+    max-height: none;
+    overflow: visible;
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+#offers-carousel .owl-stage { margin: 0 auto; }
 
 .owl-dot.active span,
 .owl-dot:hover span {
@@ -612,4 +632,206 @@ footer img {
     .grayscale {
         height: 80px;
     }
+}
+
+/* offer / menu modal */
+#offer .modal-content {
+    border: 0;
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, .3);
+    border-top: .3rem solid #800000;
+}
+#offer .modal-header {
+    justify-content: center;
+    border-bottom: 0;
+    padding: 1.5rem 1.5rem .25rem;
+}
+#offer .modal-title {
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 500;
+}
+#offer .modal-body {
+    padding: .5rem 2rem 1rem;
+    text-align: center;
+}
+#offer .offer-modal-body .card-title {
+    display: inline-block;
+    margin: .5rem 0 1.25rem;
+    padding-bottom: .5rem;
+    font-size: 1rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #800000;
+    border-bottom: .1rem solid #800000;
+}
+#offer .offer-modal-body .card-text {
+    text-align: center;
+    line-height: 1.5;
+}
+#offer .offer-modal-body ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto;
+    max-width: 80%;
+}
+#offer .offer-modal-body ul li {
+    padding: .2rem 0;
+}
+#offer .offer-modal-body ul + ul {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: .1rem solid rgba(128, 0, 0, .18);
+}
+#offer .offer-modal-body ul ~ p {
+    margin: 1.25rem auto 0;
+    max-width: 85%;
+    font-size: .9rem;
+    font-style: italic;
+    color: #6c757d;
+}
+#offer .offer-modal-body .border-bottom {
+    display: none;
+}
+#offer .offer-modal-body h6 {
+    margin: 1.25rem 0 0;
+}
+#offer .offer-modal-body h6 .text-custom {
+    display: inline-block;
+    padding: .35rem 1.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+}
+#offer .modal-footer {
+    justify-content: center;
+    border-top: 0;
+    padding-top: .5rem;
+}
+
+/* cards in the offers carousel (offers and menus) */
+.card {
+    border-top: .25rem solid #800000;
+}
+.card .card-header {
+    background: #fff;
+    border-bottom: 0;
+    padding: 1.1rem 1rem .25rem;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+.card .card-body {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    padding-top: .5rem;
+}
+.card .card-details {
+    flex: 1 1 auto;
+}
+.card .card-title {
+    display: inline-block;
+    margin: .25rem 0 .75rem;
+    padding-bottom: .4rem;
+    font-size: .9rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #800000;
+    border-bottom: .1rem solid #800000;
+}
+.card .card-text {
+    text-align: center;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+.card .card-text ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.card .card-text ul li {
+    padding: .1rem 0;
+}
+.card .card-text ul + ul {
+    margin-top: .6rem;
+    padding-top: .6rem;
+    border-top: .1rem solid rgba(128, 0, 0, .18);
+}
+.card .card-text ul ~ p {
+    margin: .6rem 0 0;
+    font-size: .85rem;
+    font-style: italic;
+    color: #6c757d;
+}
+.card .border-bottom {
+    display: none;
+}
+.card h6 {
+    margin: .6rem 0 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+.card .btn-more {
+    align-self: center;
+    width: auto;
+    margin: .75rem 0 0;
+    padding: .3rem 1.6rem;
+    font-size: .9rem;
+}
+.card .btn-more.d-none {
+    display: none !important;
+}
+
+/* regular offers show their full text: cards grow, all cards in a row share one height */
+.card,
+.card:not(.is-menu) {
+    max-height: none;
+}
+#offers-carousel .owl-stage {
+    display: flex;
+}
+#offers-carousel .owl-item {
+    display: flex;
+}
+#offers-carousel .owl-item .card {
+    width: 100%;
+}
+#offers-carousel .owl-item .card.is-menu {
+    align-self: flex-start;
+}
+
+/* compact cards: simple text cards are centred, an unused divider is hidden */
+.card .card-details {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.card .card-details > .card-text,
+.card .card-details > h6 {
+    width: 100%;
+}
+.card .card-details > .border-bottom:last-child {
+    display: none;
+}
+.card .card-text a {
+    color: #800000;
+}
+
+/* every card keeps its own height (no stretching to the tallest neighbour) */
+#offers-carousel .owl-item .card {
+    align-self: flex-start;
+}
+.card .card-text p {
+    margin: 0 0 .5rem;
+}
+.card .card-text p:last-child {
+    margin-bottom: 0;
+}
+
+/* every card is exactly 330px high */
+#offers-carousel .owl-item .card,
+#offers-carousel .owl-item .card:not(.is-menu) {
+    height: 330px;
+    min-height: 330px;
+    max-height: 330px;
+    overflow: hidden;
 }

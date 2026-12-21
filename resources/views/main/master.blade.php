@@ -10,15 +10,17 @@
     <meta name="author" content="Gregor Kosmina, kosmina.gregor@gmail.com">
     <meta name="description" content="">
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-153852651-3"></script>
+    <!-- Google tag (gtag.js) - Google Analytics 4 -->
+    @if(env('GA_MEASUREMENT_ID'))
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ env('GA_MEASUREMENT_ID') }}"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag(){dataLayer.push(arguments);}
         gtag('js', new Date());
 
-        gtag('config', 'UA-153852651-3');
+        gtag('config', '{{ env('GA_MEASUREMENT_ID') }}');
     </script>
+    @endif
 
 
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -31,7 +33,7 @@
     <!-- Styling files -->
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/animate.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/arrow.css') }}">
-    <link rel="stylesheet" type="text/css" href="{{ asset('/css/custom.css') }}">
+    <link rel="stylesheet" type="text/css" href="{{ asset('/css/custom.css') }}?v={{ \App\Helpers\AssetHelper::version('css/custom.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/fixed.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/hamburger.css') }}">
     <link rel="stylesheet" type="text/css" href="{{ asset('/css/hover.css') }}">
@@ -50,11 +52,11 @@
 </html>
 
 <!-- Vue src file -->
-<script src="{!! asset('js/app.js') !!}"></script>
+<script src="{!! asset('js/app.js') !!}?v={{ \App\Helpers\AssetHelper::version('js/app.js') }}"></script>
 
 <!-- JS -->
 <script src="{!! asset('js/jquery-3.5.1.js') !!}"></script>
-<script src="{!! asset('js/custom.js') !!}"></script>
+<script src="{!! asset('js/custom.js') !!}?v={{ \App\Helpers\AssetHelper::version('js/custom.js') }}"></script>
 <script src="{!! asset('js/hamburger.js') !!}"></script>
 <script src="{!! asset('js/jquery.waypoints.min.js') !!}"></script>
 <script src="{!! asset('js/lightbox.js') !!}"></script>

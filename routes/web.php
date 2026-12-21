@@ -36,6 +36,7 @@ Route::group(['middleware' =>'authUser'], function ($router) {
     Route::get('/lock-unlock/{id}', ['as' => 'lockUnlock', 'uses' => 'UserController@update']);
     Route::get('/statistics', ['as' => 'statistics', 'uses' => 'StatisticController@index']);
     Route::post('/interval', ['as' => 'interval', 'uses' => 'StatisticController@interval']);
+    Route::get('/live-visitors', ['as' => 'liveVisitors', 'uses' => 'StatisticController@live']);
     Route::resource('galleries', 'GalleryController');
     Route::get('/edit-image', ['as' => 'loadCar', 'uses' => 'GalleryController@edit']);
     Route::get('/load-image', ['as' => 'loadImage', 'uses' => 'GalleryController@loadImage']);

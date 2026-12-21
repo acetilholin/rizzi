@@ -176,6 +176,7 @@
             </div>
         </div>
     </div>
+    @include('components.offer', ['close' => 'Close'])
     <div id="offers" class="offset">
         <div class="fixed-background">
             <div class="light">
@@ -188,16 +189,24 @@
                         <div id="offers-carousel" class="owl-carousel owl-theme">
 
                             @foreach($offers as $offer)
-                                <div class="card">
+                                <div class="card{{ $offer['is_menu'] ? ' is-menu' : '' }}">
                                     <div class="card-header text-custom text-center">
                                         {{ $offer['title_en'] }}
                                     </div>
                                     <div class="card-body">
+                                        <div class="card-details">
+                                        @if($offer['date_from'] && $offer['date_to'])
                                         <h5 class="card-title text-center">
-                                            {{ date("d.m.Y", strtotime($offer['date_from'])) }} - {{ date("d.m.Y", strtotime($offer['date_to'])) }}
+                                            {{ date("d.m.Y", strtotime($offer['date_from'])) }}@if($offer['date_from'] != $offer['date_to']) - {{ date("d.m.Y", strtotime($offer['date_to'])) }}@endif
                                         </h5>
-                                        <p class="card-text py-2 text-center">{!! $offer['subtitle_en'] !!}</p>
+                                        @endif
+                                        <div class="card-text py-2 text-center">{!! $offer['subtitle_en'] !!}</div>
                                         <div class="border-bottom mb-2 mt-1"></div>
+                                        @if($offer['price'] > 0)
+                                            <h6 class="text-center">
+                                                <span class="text-custom">{{ number_format($offer['price'],2,',','.') }}€</span>
+                                            </h6>
+                                        @endif
                                         @if($offer['price_mp'] > 0)
                                             <h6 class="text-center">
                                                 Half board
@@ -210,9 +219,10 @@
                                                 <span class="text-custom">{{ number_format($offer['price_pc'],2,',','.') }}€</span>
                                             </h6>
                                         @endif
-                                       {{-- <div class="btn btn-custom hvr-underline-from-center btn-card mx-auto d-block cursor" data-toggle="modal" data-target="#offer">
-                                            more
-                                        </div>--}}
+                                        </div>
+                                        @if($offer['is_menu'])
+                                            <div class="btn btn-custom hvr-underline-from-center btn-card btn-more mx-auto d-none cursor">more</div>
+                                        @endif
                                     </div>
                                 </div>
                             @endforeach
@@ -264,7 +274,7 @@
         </footer>
         <div class="copyright pt-5 pb-4">
             <x-logos></x-logos>
-            <small class="py-3">&copy; Hotel Rizzi 2020 / VAT ID IT01729970226</small>
+            <small class="py-3">&copy; Hotel Rizzi {{ date("Y") }} / VAT ID IT01729970226</small>
         </div>
     </div>
     <a class="toTop hvr-icon-up" href="#home">
