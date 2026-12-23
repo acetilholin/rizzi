@@ -56,13 +56,31 @@ class Inquiry extends Notification
             ->cc(env('MAIL_CC_INQUIRY', 'kosmina.gregor@gmail.com'))
             ->subject(trans('inquiry.newInquiry'))
             ->line(trans('inquiry.newInquiryTitle') .':')
-            ->line(new HtmlString('<b>'.trans('inquiry.person').'</b>: '.$this->salutation.' '.$this->fullname))
-            ->line(new HtmlString('<b>'.trans('inquiry.email').'</b>: '.$this->emailSender))
-            ->line(new HtmlString('<b>'.trans('inquiry.adults').'</b>: '.$this->adults))
-            ->line(new HtmlString('<b>'.trans('inquiry.kids').'</b>: '.$this->kids))
-            ->line(new HtmlString('<b>'.trans('inquiry.board').'</b>: '.$this->board))
-            ->line(new HtmlString('<b>'.trans('inquiry.arrival').'</b>: '.$this->arrival))
-            ->line(new HtmlString('<b>'.trans('inquiry.departure').'</b>: '.$this->departure));
+            ->line($this->detailsTable());
+    }
+
+    private function detailsTable()
+    {
+        $email = e($this->emailSender);
+        $rows = [
+            [trans('inquiry.person'), e($this->salutation.' '.$this->fullname)],
+            [trans('inquiry.email'), '<a href="mailto:'.$email.'" style="color:#800000;text-decoration:none;">'.$email.'</a>'],
+            [trans('inquiry.adults'), e($this->adults)],
+            [trans('inquiry.kids'), e($this->kids)],
+            [trans('inquiry.board'), e($this->board)],
+            [trans('inquiry.arrival'), e($this->arrival)],
+            [trans('inquiry.departure'), e($this->departure)],
+        ];
+
+        $html = '<table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin:20px 0 8px;border-collapse:collapse;">';
+        foreach ($rows as $row) {
+            $html .= '<tr>'
+                .'<td style="padding:10px 12px 10px 0;border-bottom:1px solid #eee;color:#9a8c8c;font-size:12px;text-transform:uppercase;letter-spacing:1px;white-space:nowrap;width:1%;">'.e($row[0]).'</td>'
+                .'<td style="padding:10px 0;border-bottom:1px solid #eee;color:#2d3748;font-size:15px;">'.$row[1].'</td>'
+                .'</tr>';
+        }
+
+        return new HtmlString($html.'</table>');
     }
 
     /**

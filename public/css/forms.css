@@ -20,3 +20,12 @@ body {
 .page-links:hover {
     color: #090c11 !important;
 }
+
+/* ===== mobile optimization (login / register / password pages) ===== */
+@media (max-width: 767.98px) {
+    .center { margin-top: 2.5rem; margin-bottom: 2rem; }
+    .name { font-size: 3.2rem; line-height: 1.1; margin-bottom: 1rem; }
+    .form-control { height: calc(1.5em + 1.1rem); font-size: 16px; } /* 16px prevents iOS zoom on focus */
+    form .btn-custom { width: 100%; margin: 1rem 0 0; padding: .7rem 1rem; }
+    .page-links { display: inline-block; padding: .35rem .15rem; }
+}

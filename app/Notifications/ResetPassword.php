@@ -50,7 +50,7 @@ class ResetPassword extends Notification
             ->from(env('MAIL_NO_REPLY'))
             ->subject(trans('notifications.newPasswordTitle'))
             ->line(trans('notifications.newPasswordLine'))
-            ->line(new HtmlString('<div class="text-center"><b>'.$this->token.'</b></div>'))
+            ->line(new HtmlString('<div style="margin:24px 0 8px;padding:20px;background:#faf5f5;border:1px dashed #800000;text-align:center;font-family:Consolas,Menlo,monospace;font-size:28px;font-weight:bold;letter-spacing:6px;color:#800000;">'.e($this->token).'</div>'))
             ->action(Lang::get(trans('notifications.newPasswordBtn')), env('TOKEN_URL'));
     }
 

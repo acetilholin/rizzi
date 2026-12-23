@@ -408,3 +408,112 @@ body {
     background: #800000;
     color: #fff;
 }
+
+/* ===== mobile optimization ===== */
+@media (max-width: 767.98px) {
+    /* navbar */
+    .navbar { padding: .35rem .75rem; }
+    .navbar-toggler { border-color: #ddd; padding: .35rem .6rem; }
+    .navbar-collapse { padding: .5rem 0 .75rem; text-align: center; }
+    .navbar-collapse .brand { display: block; font-size: 2.4rem; line-height: 1.1; }
+    .navbar-collapse .title { display: block; margin: .25rem 0 .75rem !important; }
+    .navbar-collapse .form-inline { justify-content: center; flex-flow: row nowrap; align-items: center; }
+    .nav-page { margin: 0 .9rem; }
+    .nav-page a { display: inline-block; padding: .5rem; }
+    .nav-page i { font-size: 1.5rem; }
+    .navbar-collapse .btn-custom { padding: .55rem .9rem; }
+
+    /* generic buttons / spacing */
+    .btn-custom { font-size: 1rem; padding: .5rem .9rem; margin: .5rem 0; }
+    .add .btn-custom { margin-top: 1rem; width: 100%; }
+    .add .dropdown-menu { width: 100%; }
+    .message-content { margin-top: 1rem !important; }
+    .container { padding-left: 1rem; padding-right: 1rem; }
+
+    /* tables -> stacked cards */
+    .admin-card { background: transparent; border-top: 0; box-shadow: none; }
+    .admin-table, .admin-table tbody, .admin-table tr, .admin-table td, .admin-table th { display: block; width: 100%; }
+    .admin-table thead { display: none; }
+    .admin-table tbody tr {
+        position: relative;
+        background: #fff;
+        border-top: .25rem solid #800000;
+        box-shadow: 0 .2rem 1rem rgba(0, 0, 0, .08);
+        margin-bottom: 1rem;
+        padding: .35rem 1rem .5rem;
+    }
+    .admin-table tbody th[scope=row] { display: none; }
+    .admin-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-align: right;
+        padding: .55rem 0;
+        border-top: 0;
+        border-bottom: .1rem solid #f3f3f3;
+    }
+    .admin-table td:last-child { border-bottom: 0; }
+    .admin-table td[data-label]::before {
+        content: attr(data-label);
+        flex: 0 0 auto;
+        margin-right: 1rem;
+        font-size: .75rem;
+        font-weight: 700;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: #800000;
+        text-align: left;
+    }
+    .admin-table .offer-title,
+    .admin-table .user-name {
+        display: block;
+        text-align: left;
+        font-size: 1.1rem;
+        font-weight: 700;
+        padding-right: 3.5rem;
+        word-break: break-word;
+    }
+    .admin-table .user-email { word-break: break-all; }
+    .admin-table .cell-actions {
+        position: absolute;
+        top: .55rem;
+        right: .75rem;
+        width: auto;
+        padding: 0;
+        border: 0;
+    }
+    .admin-table .cell-actions .btn { padding: .4rem .75rem; }
+    .admin-table .dropdown-item { padding: .6rem 1.25rem; }
+
+    /* gallery cards */
+    .gallery-table .cell-image { display: block; padding: .5rem 0; text-align: center; }
+    .gallery-table .thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; }
+    .gallery-table .cell-category { display: block; text-align: left; padding-right: 3.5rem; }
+    .gallery-table .caption { display: block; text-align: left; }
+    .gallery-table .caption::before { margin-right: .75rem; }
+    .gallery-table .cell-actions .btn-edit { width: 2.6rem; height: 2.6rem; }
+
+    /* statistics */
+    #live { margin-top: 1.5rem !important; }
+    .live-card { padding: 1rem; }
+    .live-head { flex-wrap: wrap; row-gap: .6rem; }
+    .live-switch { order: 3; width: 100%; margin: 0; }
+    .live-switch button { flex: 1; padding: .45rem .5rem; }
+    .live-total { font-size: 1.75rem; }
+    #chart { padding: 1rem 1rem .75rem; margin-top: 1rem !important; margin-bottom: 1.5rem; }
+    #chart .form-group { flex: 0 0 50%; max-width: 50%; padding: 0 .4rem; }
+    #chart .text-center.mt-4 { font-size: 1.2rem; }
+    #chart .small { height: 260px !important; max-height: 260px !important; }
+
+    /* modals */
+    .modal-dialog { margin: .5rem; }
+    .modal-body { padding: 1rem; }
+    .modal-footer { justify-content: center; }
+    .modal-footer .btn-custom,
+    .modal-body form > .btn-custom { width: 100%; margin: .5rem 0; }
+    .modal-body .nav-tabs { flex-wrap: nowrap; }
+    #editOffer .note-toolbar, #addOffer .note-toolbar { padding: 0 .25rem 5px; }
+    #editOffer .note-btn-group, #addOffer .note-btn-group { margin: 0 4px 4px 0; }
+    #update-image { max-width: 100%; height: auto !important; width: auto !important; }
+    #update .modal-dialog, #update .modal-content { max-width: 100%; }
+}

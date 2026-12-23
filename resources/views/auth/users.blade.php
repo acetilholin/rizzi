@@ -9,7 +9,7 @@
             </div>
             <div class="col-12">
             <div class="admin-card mt-3 mb-5">
-            <table class="table text-center table-hover admin-table mb-0">
+            <table class="table text-center table-hover admin-table users-table mb-0">
                 <thead>
                 <tr>
                     <th scope="col">#</th>
@@ -34,15 +34,15 @@
                      <tr>
                          <th scope="row">{{ $index }}</th>
                          <td class="user-name">{{ $user['name'] }}</td>
-                         <td class="user-email">{{ $user['email'] }}</td>
-                         <td>
+                         <td class="user-email" data-label="{{ trans('users.email') }}">{{ $user['email'] }}</td>
+                         <td data-label="{{ trans('users.approved') }}">
                              {!! $user['approved'] ? '<i class="fas fa-check-circle icon-on"></i>' : '<i class="fas fa-times-circle icon-no"></i>' !!}
                          </td>
-                         <td>{{ date("d-m-Y H:i", strtotime($user['last_seen'])) }}</td>
-                         <td>{!! Html::image('countries/'. strtolower($user['country']) .'.svg','drzava', array('width' => '32px', 'height' => '32px', 'class' => 'flag')) !!}</td>
-                         <td>{!! $onlineUsers[$index-1] == 'online' ? "<span class='green-dot'></span>" : ''!!}</td>
-                         <td>
-                             <div class="btn-group dropright">
+                         <td data-label="{{ trans('users.lastLogin') }}">{{ date("d-m-Y H:i", strtotime($user['last_seen'])) }}</td>
+                         <td data-label="{{ trans('users.state') }}">{!! Html::image('countries/'. strtolower($user['country']) .'.svg','drzava', array('width' => '32px', 'height' => '32px', 'class' => 'flag')) !!}</td>
+                         <td data-label="{{ trans('users.online') }}">{!! $onlineUsers[$index-1] == 'online' ? "<span class='green-dot'></span>" : ''!!}</td>
+                         <td class="cell-actions">
+                             <div class="btn-group dropleft">
                                  <button type="button" class="btn btn-outline-dark dropdown-toggle dropdown-toggle-split" id="dropdownMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                      <i class="fas fa-cog"></i>
                                  </button>

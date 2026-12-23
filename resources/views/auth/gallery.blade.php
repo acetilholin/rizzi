@@ -29,11 +29,11 @@
                 @foreach($images as $image)
                     <tr>
                         <th scope="row">{{ $index }}</th>
-                        <td><span class="badge-category">{{ trans('image.'.$image->category) }}</span></td>
-                        <td><img src="{{ asset($image->path) }}" class="open-image thumb" id="{{ $image->id }}" alt=""></td>
-                        <td class="caption">{{ $image->caption_it }}</td>
-                        <td class="caption">{{ $image->caption_en }}</td>
-                        <td class="pointer">
+                        <td class="cell-category"><span class="badge-category">{{ trans('image.'.$image->category) }}</span></td>
+                        <td class="cell-image"><img src="{{ asset($image->path) }}" class="open-image thumb" id="{{ $image->id }}" alt=""></td>
+                        <td class="caption" data-label="IT">{{ $image->caption_it }}</td>
+                        <td class="caption" data-label="EN">{{ $image->caption_en }}</td>
+                        <td class="pointer cell-actions">
                             <div class="edit-image btn-edit" id="{{ $image->id }}">
                                 <i class="fas fa-pencil-alt"></i>
                             </div>

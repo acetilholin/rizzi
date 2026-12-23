@@ -2,7 +2,7 @@
 @section('content')
     <div class="container">
         <div class="row">
-            <div class="col-md-4 offset-4 center">
+            <div class="col-11 col-sm-8 col-md-6 col-lg-4 mx-auto center">
                 <div class="name text-center">
                     <span>{{ env('APP_NAME') }}</span>
                 </div>

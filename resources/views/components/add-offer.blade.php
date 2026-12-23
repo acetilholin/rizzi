@@ -46,19 +46,19 @@
                                 </div>
                             </div>
                             <div class="row justify-content-center">
-                                <div class="form-group col-3 col-padding">
+                                <div class="form-group col-12 col-md-3 col-padding">
                                     <label for="active">{{ trans('offers.status') }}</label>
                                     <select class="custom-select" name="active" id="active">
                                         <option value="1">Attiva</option>
                                         <option value="0">Inattiva</option>
                                     </select>
                                 </div>
-                                <div class="form-group col-4 col-padding menu-show" style="display: none">
+                                <div class="form-group col-12 col-md-4 col-padding menu-show" style="display: none">
                                     <label for="p-menu">{{ trans('offers.price') }}</label>
                                     <input type="text" class="form-control" placeholder="Inserisci il prezzo" id="p-menu" aria-describedby="priceMenuHelp" name="price">
                                     <small id="priceMenuHelp" class="form-text text-muted">{{ trans('offers.zero') }}</small>
                                 </div>
-                                <div class="form-group col-4 col-padding menu-hide">
+                                <div class="form-group col-12 col-md-4 col-padding menu-hide">
                                     <label for="p-mp">{{ trans('offers.price') }}
                                         <span class="text-custom">{{ trans('offers.mpLong') }}</span>
                                         <i class="fas fa-info-circle" id="p1-info" style="color: lightgray" data-toggle="p1-info" title="e.g. 44 senza segno per €" data-placement="top"></i>
@@ -66,7 +66,7 @@
                                     <input type="text" class="form-control" placeholder="Inserisci il prezzo" id="p-mp" aria-describedby="priceMPHelp" name="price_mp" required>
                                     <small id="priceMPHelp" class="form-text text-muted">{{ trans('offers.zero') }}</small>
                                 </div>
-                                <div class="form-group col-4 col-padding menu-hide">
+                                <div class="form-group col-12 col-md-4 col-padding menu-hide">
                                     <label for="p-pc">{{ trans('offers.price') }}
                                         <span class="text-custom">{{ trans('offers.pcLong') }}</span>
                                     </label>

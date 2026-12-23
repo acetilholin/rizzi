@@ -39,14 +39,6 @@
 
 @endforeach
 
-{{-- Salutation --}}
-@if (! empty($salutation))
-{{ $salutation }}
-@else
-@lang('Saluti'),<br>
-{{ config('app.name') }}
-@endif
-
 {{-- Subcopy --}}
 @isset($actionText)
 @slot('subcopy')

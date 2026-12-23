@@ -26,7 +26,7 @@
             </div>
             <div class="col-12">
             <div class="admin-card mb-5">
-            <table class="table table-font text-center table-hover admin-table mb-0">
+            <table class="table table-font text-center table-hover admin-table offers-table mb-0">
                 <thead>
                 <tr>
                     <th scope="col">#</th>
@@ -51,8 +51,8 @@
                         <tr class="{{ (boolean)$offer['active'] ? '' : 'row-inactive' }}">
                             <th scope="row">{{ $number++ }}</th>
                             <td class="offer-title">{{ $offer['title'] }}</td>
-                            <td>{!! (boolean)$offer['is_menu'] ? "<span class='badge-menu' title='".trans('offers.menu')."'><i class='fas fa-utensils'></i></span>" : "<span class='dash'>&mdash;</span>" !!}</td>
-                            <td>
+                            <td data-label="{{ trans('offers.menu') }}">{!! (boolean)$offer['is_menu'] ? "<span class='badge-menu' title='".trans('offers.menu')."'><i class='fas fa-utensils'></i></span>" : "<span class='dash'>&mdash;</span>" !!}</td>
+                            <td data-label="{{ trans('offers.dates') }}">
                                 @if($offer['date_from'] && $offer['date_to'])
                                     {{ \Carbon\Carbon::parse($offer['date_from'])->format('d.m.Y') }}
                                     @if($offer['date_from'] != $offer['date_to'])
@@ -61,11 +61,11 @@
                                     @endif
                                 @endif
                             </td>
-                            <td>{!! (boolean)$offer['active'] ? "<i class='fas fa-check-circle icon-on'></i>" : "<i class='far fa-circle icon-off'></i>" !!}</td>
-                            <td>{!! $offer['price_mp'] > 0 ? e($offer['price_mp']).'€' : '<span class="dash">&mdash;</span>' !!}</td>
-                            <td>{!! $offer['price_pc'] > 0 ? e($offer['price_pc']).'€' : '<span class="dash">&mdash;</span>' !!}</td>
-                            <td>
-                                <div class="btn-group dropright">
+                            <td data-label="{{ trans('offers.active') }}">{!! (boolean)$offer['active'] ? "<i class='fas fa-check-circle icon-on'></i>" : "<i class='far fa-circle icon-off'></i>" !!}</td>
+                            <td data-label="{{ trans('offers.mp') }}">{!! $offer['price_mp'] > 0 ? e($offer['price_mp']).'€' : '<span class="dash">&mdash;</span>' !!}</td>
+                            <td data-label="{{ trans('offers.pc') }}">{!! $offer['price_pc'] > 0 ? e($offer['price_pc']).'€' : '<span class="dash">&mdash;</span>' !!}</td>
+                            <td class="cell-actions">
+                                <div class="btn-group dropleft">
                                     <button type="button" class="btn btn-outline-dark dropdown-toggle dropdown-toggle-split" id="dropdownMenu" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                                         <i class="fas fa-cog"></i>
                                     </button>
